@@ -1,0 +1,541 @@
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}% 
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%  
+\usepackage{tabularray}
+\UseTblrLibrary{booktabs}
+
+
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Teorema}%
+\newtheorem{proposition}[theorem]{Proposición}% 
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Ejemplo}%
+\newtheorem{remark}{Observación}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definición}%
+
+\raggedbottom
+\usepackage{placeins}
+
+
+\begin{document}
+
+\title[Método Ágil y Visual en Educación]{ Enseñanza de Inteligencia Artificial a Adultos mediante Metodologías Ágiles y Estrategias Educativas Innovadoras}
+
+\author*[1]{\fnm{Anthony Isrel} \sur{Punina Chisag}}\email{anthony.punina@uta.edu.ec}
+
+\author[1]{\fnm{Xabier David} \sur{Perez Perez}}\email{xabier.perez@uta.edu.ec}
+\equalcont{Estos autores contribuyeron de manera equitativa a este trabajo.}
+
+\affil*[1]{\orgdiv{Facultad de Ingeniería en Sistemas, Electrónica e Industrial}, 
+\orgdiv{Carrera de Software}, 
+\orgname{Universidad Técnica de Ambato}, 
+\orgaddress{\city{Ambato}, \country{Ecuador}}}
+
+\abstract{
+ Teaching artificial intelligence (AI) to adults presents significant challenges due to diverse prior knowledge, the rapid evolution of technology, and the need to maintain learner engagement and motivation. This study proposes an innovative approach that integrates agile methodologies and adaptive educational strategies to enhance adults’ understanding and application of AI concepts. The research is based on a case study and project-based learning framework, complemented by AI tools, such as language models (e.g., ChatGPT), to provide immediate and personalized feedback. The impact of this combined approach on learning outcomes, active participation, and practical skill acquisition is evaluated using a mixed-methods design, including performance analysis, surveys, and observation of group dynamics. Preliminary findings suggest that integrating agile methodologies with AI technologies fosters active learning, facilitates comprehension of complex concepts, and promotes learner autonomy. This approach offers a replicable model for adult AI education, contributing to pedagogical innovation in higher education and lifelong learning contexts.}
+
+ \keywords{Inteligencia Artificial, Educación de Adultos, Metodologías Ágiles, Estrategias Educativas Innovadoras, Aprendizaje Visual}
+
+
+\maketitle
+
+
+
+\section{Objetivos}
+
+El objetivo general de esta investigación es analizar e implementar un modelo educativo innovador que combine Inteligencia Artificial, metodologías ágiles (particularmente Scrum) y estrategias pedagógicas adaptadas a adultos, con el fin de superar las barreras cognitivas, sociales y motivacionales que suelen presentarse en procesos de formación tardía. La propuesta busca fomentar la participación activa, la colaboración y la autonomía de los estudiantes adultos, promoviendo un aprendizaje significativo y contextualizado en torno a la inteligencia artificial. Se pretende generar un marco metodológico que pueda ser replicado en entornos académicos y de formación continua, contribuyendo tanto a la inclusión educativa como al fortalecimiento de competencias tecnológicas en una sociedad en constante transformación digital.
+
+\subsection{Objetivos Específicos}
+
+\begin{itemize}
+    \item Identificar las principales barreras que enfrentan los adultos en el aprendizaje de inteligencia artificial, considerando factores cognitivos, emocionales y sociales. Para ello se analizará literatura previa y se aplicarán instrumentos diagnósticos que permitan conocer los niveles de motivación, confianza y disposición al aprendizaje en este grupo etario. El propósito es reconocer de manera precisa los obstáculos que dificultan la incorporación de conocimientos en IA, con el fin de orientar el diseño de estrategias que respondan a dichas necesidades.  
+    
+    \item Explorar cómo las metodologías ágiles, particularmente Scrum, pueden contribuir a superar estas barreras en el proceso de enseñanza-aprendizaje de la IA. Se examinarán los principios de Scrum —como los sprints, la retroalimentación continua y los roles definidos— y se adaptarán al ámbito educativo para adultos. Este análisis permitirá demostrar de qué manera la agilidad puede servir no solo como marco de gestión de proyectos, sino también como estructura pedagógica que promueva un aprendizaje incremental y colaborativo.  
+    
+    \item Diseñar un entorno de aprendizaje basado en proyectos y narrativa visual que integre herramientas de inteligencia artificial como ChatGPT para personalizar la retroalimentación. Este diseño se fundamentará en la combinación de actividades prácticas, representaciones gráficas de conceptos complejos y tutoría asistida por IA. El objetivo es construir una experiencia educativa más accesible y motivadora, en la que los adultos puedan relacionar los conocimientos adquiridos con situaciones reales y aplicar lo aprendido de manera inmediata.  
+    
+    \item Implementar un prototipo del modelo propuesto en un contexto educativo simulado, donde los participantes adultos puedan involucrarse en proyectos cortos organizados en sprints. Este proceso incluirá la asignación de roles inspirados en Scrum, la interacción con ChatGPT como asistente de apoyo y la evaluación continua de los aprendizajes mediante revisiones al final de cada ciclo. La finalidad de esta implementación es validar la factibilidad del modelo y observar en la práctica su capacidad para generar aprendizajes significativos.  
+    
+    \item Analizar el impacto del modelo en la motivación, la autonomía y la participación activa de los estudiantes adultos, así como validar su pertinencia como estrategia replicable. Para ello se recopilarán datos mediante encuestas, análisis de desempeño y observación de dinámicas grupales, lo que permitirá determinar la efectividad del enfoque en el logro de competencias. El resultado esperado es aportar evidencia de que este modelo educativo no solo favorece la enseñanza de la IA, sino que también puede ser adoptado en programas universitarios de agilidad y procesos de formación continua para adultos que buscan actualizar sus competencias profesionales.  
+\end{itemize}
+
+\section{Introducción}\label{sec1}
+La inteligencia artificial se ha convertido en uno de los motores de transformación más importantes en la época actual, con aplicaciones que abarcan la industria, la educación, la salud y el entretenimiento. Esta acelerada expansión genera un reto significativo: cómo capacitar a la población adulta en competencias relacionadas con la IA. A diferencia de los estudiantes universitarios tradicionales, los adultos suelen enfrentar obstáculos particulares en su proceso de aprendizaje, tales como la falta de tiempo, la heterogeneidad de sus conocimientos previos, el temor a la complejidad técnica de la IA y, en muchos casos, la presión social que desincentiva la formación académica en etapas avanzadas de la vida. Esto conduce a un fenómeno preocupante, dado por la exclusión digital y profesional de ciertos adultos que carecen de las habilidades necesarias para adaptarse a un mercado laboral impulsado por la inteligencia artificial.
+
+La literatura existente ha abordado parcialmente este problema. En [1], se propone el uso de ChatGPT como herramienta de apoyo en cursos universitarios, mostrando que los modelos de lenguaje pueden enriquecer la retroalimentación y personalizar la experiencia de aprendizaje. El enfoque se centra en jóvenes universitarios de ciencias de la computación, dejando en segundo plano la formación de adultos con perfiles no técnicos. 
+
+Este articulo buscar indagar la integración de IA y metodologías ágiles en educación STEM, demostrando que el aprendizaje basado en proyectos puede aumentar la participación y el desarrollo de competencias prácticas. Aunque es importante, este estudio no aborda los retos motivacionales y sociales propios de los adultos que se enfrentan al aprendizaje de nuevas tecnologías. De la misma forma, en base a una investigacion critica,se observo el uso de narrativa visual y enfoques ágiles para enseñar IA a estudiantes no técnicos, destacando la importancia de estrategias accesibles y motivacionales.
+
+Teniendo en cuenta estos aspectos, las metodologías ágiles se presentan como un marco pedagógico ideal para abordar la enseñanza de IA en adultos. Particularmente, Scrum ofrece una estructura basada en iteraciones cortas (sprints), retroalimentación constante y roles claramente definidos que promueven la colaboración y el aprendizaje incremental. Aplicar Scrum en un entorno educativo permite transformar la experiencia de aprendizaje en un proceso activo, adaptativo y motivador, donde los estudiantes adultos pueden asumir distintos roles, trabajar en proyectos reales y recibir retroalimentación inmediata de sus compañeros, del facilitador y de herramientas de IA como ChatGPT. Esta aproximación mejora la asimilación de conceptos complejos, asi como también refuerza la práctica de la agilidad como disciplina, conectando directamente con la materia de estudio.
+
+La problemática central radica en la ausencia de modelos educativos integrales que combinen Scrum, inteligencia artificial y estrategias pedagógicas innovadoras para la formación de adultos. Si bien existen propuestas fragmentadas en torno a IA en la educación universitaria o en contextos STEM, la realidad muestra que los adultos en formación continua o en procesos de reconversión profesional siguen enfrentando barreras significativas: la percepción de que “ya es tarde” para aprender, la falta de confianza en sus propias capacidades digitales, y la escasa oferta de programas formativos diseñados específicamente para ellos. Estas barreras limitan el desarrollo profesional de las personas y amplían la brecha digital en la sociedad.
+
+El presente estudio tiene como objetivo proponer y evaluar un modelo de enseñanza de inteligencia artificial para adultos basado en la aplicación de Scrum como marco pedagógico, apoyado en herramientas de IA (como ChatGPT) y estrategias innovadoras (narrativa visual, aprendizaje basado en proyectos). Este modelo busca democratizar el acceso a la inteligencia artificial, facilitando su comprensión para adultos no técnicos, y por otro, fomentar la práctica de la agilidad en la educación, creando experiencias dinámicas, colaborativas y adaptadas al ritmo de cada aprendiz. Se espera que esta integración contribuya a cerrar la brecha digital, mejorar la motivación de los adultos frente al aprendizaje de tecnologías emergentes y generar un enfoque replicable para programas universitarios de agilidad y educación continua.
+
+
+\section{Metodología}
+
+\subsection{Enfoque de investigación}
+
+La presente investigación adopta un enfoque mixto, combinando aspectos cuantitativos y cualitativos para analizar de manera integral la problemática. Este enfoque se justifica porque el fenómeno estudiado, puesto que la enseñanza de inteligencia artificial a adultos mediante metodologías ágiles implica tanto la medición de percepciones objetivas como la interpretación de experiencias subjetivas. 
+
+\subsubsection{Componente cuantitativo}
+El componente cuantitativo se centra en la aplicación de encuestas estructuradas con preguntas cerradas en escala tipo Likert (1 a 5). Este diseño permite recolectar datos numéricos sobre motivación, nivel de confianza, percepción de utilidad de la IA y predisposición a trabajar con metodologías ágiles como Scrum. La información será procesada estadísticamente para identificar tendencias y patrones generales.
+
+\subsubsection{Componente cualitativo}
+El componente cualitativo incorpora preguntas abiertas en la encuesta, con el fin de explorar percepciones personales, emociones y resistencias que los adultos experimentan al enfrentarse al aprendizaje de nuevas tecnologías. La información será analizada mediante codificación temática, lo que permitirá construir categorías emergentes y comprender las barreras sociales y cognitivas más allá de los números.
+
+\subsubsection{Variables e indicadores}
+Las variables principales de la investigación, junto con algunos indicadores, se presentan en la Tabla \ref{tab:variables}.
+
+
+\subsubsection{Ejemplos de ítems de la encuesta}
+Algunos ítems que ilustran la construcción del cuestionario son los siguientes:
+
+\begin{itemize}
+    \item En una escala de 1 a 5, ¿qué tan motivado se siente para aprender sobre inteligencia artificial?
+    \item En una escala de 1 a 5, ¿cuánto cree que la edad representa una barrera para aprender nuevas tecnologías?
+    \item En una escala de 1 a 5, ¿qué tan dispuesto estaría a trabajar en equipo bajo un esquema ágil?
+    \item ¿Qué barreras personales o sociales considera que le dificultan aprender sobre IA?
+    \item ¿Cómo cree que una metodología de aprendizaje por proyectos podría ayudarle a comprender mejor temas complejos como la IA?
+\end{itemize}
+
+\subsection{Estudio de caso}
+
+El estudio de caso consiste en la implementación del modelo educativo propuesto en un contexto real con adultos participantes, con el objetivo de evaluar la efectividad de la integración de Inteligencia Artificial, metodologías ágiles (Scrum) y estrategias pedagógicas innovadoras. 
+
+\subsubsection{Selección de participantes}
+Se seleccionará un grupo representativo de estudiantes adultos interesados en adquirir competencias en inteligencia artificial, incluyendo personas en procesos de formación continua, profesionales en reconversión laboral y adultos que buscan actualizar sus conocimientos digitales. Los criterios de inclusión consideran edad, disposición para participar activamente y nivel mínimo de familiaridad con tecnologías básicas.
+
+\subsubsection{Diseño del curso}
+El curso se estructurará en ciclos cortos (sprints) siguiendo los principios de Scrum:
+\begin{itemize}
+    \item \textbf{Duración de cada sprint:} 1-2 semanas, con objetivos claros de aprendizaje.
+    \item \textbf{Roles adaptados:} los participantes asumirán roles como Scrum Team, mientras que el instructor actuará como Scrum Master y facilitador del aprendizaje.
+    \item \textbf{Artefactos educativos:} se utilizarán tableros de seguimiento, backlog de actividades y evaluaciones de sprint para monitorear avances.
+\end{itemize}
+
+\subsubsection{Integración de Inteligencia Artificial}
+Durante el curso, se emplearán herramientas de IA, como ChatGPT, para:
+\begin{itemize}
+    \item Brindar retroalimentación inmediata a los participantes.
+    \item Resolver dudas sobre conceptos complejos de IA.
+    \item Facilitar actividades personalizadas según el nivel de cada estudiante.
+\end{itemize}
+
+\subsubsection{Estrategias pedagógicas}
+Se implementarán estrategias complementarias para optimizar el aprendizaje de adultos:
+\begin{itemize}
+    \item \textbf{Aprendizaje basado en proyectos:} los estudiantes trabajarán en casos prácticos aplicando conceptos de IA.
+    \item \textbf{Narrativa visual:} se emplearán diagramas, gráficos y representaciones visuales para facilitar la comprensión de conceptos abstractos.
+    \item \textbf{Retroalimentación continua:} se fomentará la reflexión al final de cada sprint mediante reuniones tipo retrospectiva, donde se discutirán dificultades y logros.
+\end{itemize}
+
+\subsubsection{Evaluación del estudio de caso}
+El desempeño de los participantes se evaluará mediante:
+\begin{itemize}
+    \item Encuestas pre y post curso para medir motivación, confianza y percepción de utilidad de Scrum y herramientas de IA.
+    \item Observación directa de la participación, colaboración y resolución de problemas durante los sprints.
+    \item Análisis de resultados de los proyectos y tareas desarrolladas, integrando indicadores de aprendizaje significativo y aplicación práctica.
+\end{itemize}
+
+Este estudio de caso permitirá observar directamente la aplicabilidad del modelo educativo, identificar barreras y facilitadores en el aprendizaje de adultos, generar evidencia sobre la efectividad de la integración de Scrum e IA, y facilitar ajustes al diseño del curso antes de su replicación en otros contextos educativos.
+
+
+\subsection{Diseño del estudio}
+El estudio se centra en la elaboración de un modelo educativo innovador que integra metodologías ágiles, particularmente Scrum, y herramientas de inteligencia artificial como ChatGPT, aplicado al aprendizaje en adultos. Para evaluar la pertinencia y factibilidad del modelo, se emplean encuestas que recogen información sobre experiencias previas, disposición al aprendizaje y expectativas frente a la aplicación de tecnologías emergentes en educación.
+
+\subsection{Población y muestra}
+La población objetivo corresponde a adultos mayores de 25 años que no cuentan con formación técnica especializada en inteligencia artificial, pero que muestran interés en capacitarse en competencias digitales. La muestra se seleccionará de manera intencional, incluyendo personas en procesos de formación continua, profesionales en transición laboral y adultos que buscan actualizar sus conocimientos. Se estima un número de entre 50 y 100 participantes para garantizar la validez estadística de los resultados.
+
+\subsection{Instrumento de recolección de datos}
+Se diseñará una encuesta estructurada compuesta por dos secciones: 
+\begin{itemize}
+    \item Una parte cuantitativa con preguntas cerradas en escala Likert (1-5) para medir motivación, confianza en el aprendizaje de IA, percepción de utilidad de metodologías ágiles y disposición al trabajo en equipo.
+    \item Una parte cualitativa con preguntas abiertas para explorar percepciones personales, expectativas y sugerencias sobre cómo las metodologías ágiles pueden facilitar el aprendizaje en adultos.
+\end{itemize}
+
+\subsection{Procedimiento}
+El levantamiento de información se realizará en línea, a través de formularios digitales distribuidos por correo electrónico y redes sociales. Posteriormente, los datos cuantitativos serán procesados mediante análisis estadístico descriptivo, mientras que las respuestas cualitativas serán sometidas a un proceso de codificación temática para identificar patrones y categorías relevantes. 
+\subsection{Métodos de análisis}
+
+El análisis de los datos se desarrollará en dos niveles complementarios: cuantitativo y cualitativo, con el fin de obtener una visión integral del fenómeno estudiado.
+
+\subsubsection{Análisis cuantitativo}
+Los datos obtenidos a través de preguntas cerradas en escala Likert serán procesados mediante estadísticas descriptivas (frecuencias, porcentajes, medias y desviaciones estándar), lo que permitirá identificar tendencias generales en la población encuestada, tales como el nivel de motivación hacia el aprendizaje de inteligencia artificial, la aceptación de metodologías ágiles como Scrum y la disposición a utilizar herramientas de IA en el proceso formativo. Además, se aplicarán análisis comparativos simples, como tablas cruzadas, para explorar posibles diferencias según edad, nivel educativo o experiencia tecnológica previa.
+
+\subsubsection{Análisis cualitativo}
+Las respuestas abiertas serán examinadas mediante un proceso de \textit{codificación temática}, siguiendo un enfoque inductivo. En primer lugar, se realizará una codificación abierta para identificar conceptos recurrentes; posteriormente, se agruparán en categorías representativas (por ejemplo: barreras sociales, barreras emocionales, motivaciones, percepciones de utilidad). Este análisis permitirá comprender de manera más profunda las resistencias y expectativas de los adultos en relación con el aprendizaje de nuevas tecnologías.
+
+\subsubsection{Integración de resultados}
+La combinación de ambos enfoques se llevará a cabo mediante un proceso de \textbf{triangulación de datos}, lo que facilitará contrastar la información cuantitativa y cualitativa. Este procedimiento no solo validará los hallazgos, sino que también permitirá construir un modelo educativo más ajustado a las necesidades reales de los adultos, integrando la evidencia estadística con la comprensión interpretativa de las experiencias p
+
+
+ \section{Marco Teórico}
+
+\subsection{Inteligencia Artificial en la Educación}
+
+\subsubsection{Definición y Conceptos Clave}
+
+La Inteligencia Artificial (IA) en la educación se define como el uso de algoritmos, técnicas de aprendizaje automático y sistemas computacionales capaces de imitar procesos cognitivos humanos para apoyar y optimizar la enseñanza y el aprendizaje. De acuerdo con autores recientes, la IA no solo actúa como una herramienta tecnológica, sino también como un \textit{facilitador pedagógico}, permitiendo crear entornos de aprendizaje más dinámicos, interactivos y personalizados. 
+
+Uno de los conceptos clave es la \textbf{IA generativa}, representada por modelos como ChatGPT, que posibilita interacciones conversacionales naturales con los estudiantes, generando explicaciones, ejemplos y retroalimentación inmediata. Esta capacidad abre nuevas oportunidades para fomentar la autonomía en el aprendizaje y la exploración del conocimiento, incluso en estudiantes adultos que pueden presentar barreras previas en el acceso a tecnologías emergentes. 
+
+Otro concepto central es la \textbf{educación adaptativa}, en la que los sistemas basados en IA analizan datos del desempeño estudiantil para ajustar automáticamente los contenidos, las actividades y la dificultad de las evaluaciones. Esto permite atender las necesidades específicas de cada estudiante, favoreciendo un proceso de enseñanza más inclusivo y eficiente.
+
+Finalmente, es importante destacar que la aplicación de la IA en la educación no está exenta de retos éticos y sociales, como la privacidad de los datos, la transparencia de los algoritmos y el riesgo de dependencia tecnológica. Sin embargo, cuando se diseña e implementa bajo principios éticos claros, la IA se convierte en una herramienta de gran valor para apoyar tanto a estudiantes como a docentes.
+
+
+ \subsubsection{Aplicaciones Principales}
+
+Las aplicaciones de la Inteligencia Artificial (IA) en la educación no solo están redefiniendo los procesos de enseñanza-aprendizaje, sino que también introducen un nuevo modelo de relación entre el estudiante, el conocimiento y la tecnología. Según Oye et al. (2024)  y estudios de la ACM (2023), estas herramientas favorecen la personalización, la inclusión y la eficiencia, aspectos especialmente relevantes en la educación de adultos. A continuación, se detallan las principales aplicaciones:
+
+\begin{itemize}
+    \item \textbf{Sistemas de tutoría inteligente (ITS, por sus siglas en inglés):} 
+    Los ITS buscan emular la experiencia de un tutor humano, proporcionando explicaciones individualizadas, preguntas adaptativas y retroalimentación inmediata. Han mostrado ser efectivos en disciplinas como matemáticas, ciencias de la computación y aprendizaje de lenguajes de programación. Estos sistemas analizan constantemente las respuestas del estudiante y modifican la secuencia didáctica en tiempo real. En el caso de adultos aprendiendo inteligencia artificial, los ITS reducen la sensación de “frustración inicial” frente a contenidos avanzados, facilitando un aprendizaje autónomo y menos dependiente del docente.
+
+    \item \textbf{Plataformas de aprendizaje adaptativo:} 
+    Estas plataformas, impulsadas por algoritmos de \textit{machine learning}, ajustan dinámicamente el contenido y la dificultad de acuerdo con el desempeño del usuario. A diferencia de los ITS, que funcionan a nivel de tarea o concepto, las plataformas de aprendizaje adaptativo ofrecen trayectorias de aprendizaje completas. Estudios recientes muestran mejoras significativas en retención de conocimiento y motivación en contextos universitarios y de formación profesional. Para los adultos, representan un beneficio al optimizar el tiempo de estudio, concentrándose en áreas de mayor necesidad.
+
+    \item \textbf{Asistentes virtuales educativos:} 
+    Los agentes conversacionales impulsados por IA, como ChatGPT o similares, ofrecen soporte constante en el proceso de aprendizaje. Su capacidad de responder preguntas en lenguaje natural democratiza el acceso a la información y disminuye las barreras para estudiantes con baja alfabetización digital. Además, pueden integrarse en plataformas de gestión de cursos (LMS), ayudando a los docentes a gestionar foros, responder dudas frecuentes y personalizar recursos. En el contexto de la educación de adultos, constituyen un acompañamiento accesible que facilita el aprendizaje ubicuo.
+
+    \item \textbf{Analítica de aprendizaje y predicción del desempeño:} 
+    La IA aplicada a la minería de datos educativos permite detectar patrones de éxito y riesgo en los estudiantes. Estas herramientas generan métricas que sirven para predecir el abandono escolar, medir el progreso individual y diseñar intervenciones pedagógicas oportunas. En la educación de adultos, donde la deserción es un problema recurrente debido a la presión laboral y familiar, esta aplicación resulta crítica para diseñar sistemas de alerta temprana.
+
+    \item \textbf{Entornos inmersivos y simulaciones basadas en IA:} 
+    La combinación de inteligencia artificial con tecnologías como la realidad virtual (VR) y la realidad aumentada (AR) posibilita la creación de entornos de aprendizaje inmersivos. Estos permiten al estudiante interactuar con escenarios complejos en tiempo real, aplicando conocimientos en situaciones simuladas. Para programas de formación técnica y profesional, esto implica una reducción del riesgo y del costo de la práctica real. En adultos, estas simulaciones apoyan el aprendizaje práctico, generando experiencias significativas que superan la simple memorización.
+\end{itemize}
+
+
+La incorporación de la IA en la educación abre nuevas oportunidades para atender necesidades específicas de los adultos en formación. Su valor radica en la personalización, la flexibilidad y la capacidad de crear experiencias de aprendizaje más cercanas a la realidad práctica. De esta forma, la IA no solo se presenta como un recurso didáctico, sino también como un elemento transformador de la educación continua y profesional.
+
+\subsubsection{Beneficios Potenciales}
+
+La implementación de Inteligencia Artificial en el ámbito educativo no solo transforma la forma en la que se imparte conocimiento, sino que también amplifica las posibilidades de inclusión, eficiencia y sostenibilidad en los procesos de enseñanza-aprendizaje. Diversos estudios  destacan que los beneficios no se limitan al nivel técnico, sino que alcanzan dimensiones sociales y pedagógicas, especialmente relevantes para la educación de adultos. Entre los principales beneficios se destacan los siguientes:
+
+\begin{itemize}
+    \item \textbf{Personalización del aprendizaje:} 
+    La IA permite adaptar contenidos, ritmos y metodologías a las características individuales de cada estudiante. Esto resulta clave para adultos que, en muchos casos, deben compatibilizar el estudio con responsabilidades laborales y familiares. La personalización evita tanto la desmotivación por exceso de dificultad como la deserción por falta de tiempo, generando trayectorias educativas flexibles.
+
+    \item \textbf{Eficiencia administrativa:} 
+    Los sistemas de IA optimizan procesos de gestión académica, como la calificación automática, la organización de horarios y la retroalimentación de desempeño. Para los adultos, esto significa una reducción de tiempos de espera y mayor agilidad en la resolución de trámites, lo que incrementa la satisfacción con la experiencia educativa.
+
+    \item \textbf{Accesibilidad:} 
+    La IA rompe barreras relacionadas con la ubicación geográfica, la discapacidad y las limitaciones de tiempo. Herramientas como asistentes virtuales, traductores automáticos y tecnologías de reconocimiento de voz amplían el acceso a quienes tradicionalmente quedaban excluidos de la educación formal. En particular, los adultos con limitaciones tecnológicas encuentran en estas herramientas un puente hacia la alfabetización digital.
+
+    \item \textbf{Análisis predictivo del rendimiento:} 
+    Gracias a la analítica de datos, es posible anticipar dificultades en el aprendizaje, identificar patrones de deserción y generar intervenciones oportunas. Este beneficio es fundamental en la educación de adultos, donde las tasas de abandono suelen ser altas por presión social o responsabilidades externas. La capacidad de detectar alertas tempranas favorece un acompañamiento más efectivo y personalizado.
+\end{itemize} 
+
+
+En síntesis, los beneficios de la IA en educación no solo mejoran la experiencia de aprendizaje en términos pedagógicos, sino que también promueven la equidad y la permanencia, aspectos centrales cuando se trata de la educación de adultos. Esto evidencia que la IA no debe entenderse únicamente como un recurso tecnológico, sino como un aliado estratégico para superar las barreras estructurales de la educación tradicional.
+
+
+\subsubsection{Desafíos y Consideraciones Éticas}
+
+Si bien la Inteligencia Artificial ofrece beneficios significativos en el ámbito educativo, también plantea múltiples desafíos éticos y sociales que deben ser cuidadosamente analizados antes de su implementación masiva. Estos aspectos cobran especial relevancia en la educación de adultos, donde los participantes pueden ser más vulnerables a cuestiones relacionadas con la privacidad, la exclusión digital o la dependencia tecnológica. Entre las consideraciones más relevantes se destacan:
+
+\begin{itemize}
+    \item \textbf{Privacidad y seguridad de datos:} 
+    La utilización de plataformas de aprendizaje basadas en IA implica la recopilación y procesamiento de grandes cantidades de datos personales y académicos. Esto genera riesgos vinculados a la protección de la información sensible, como el historial de desempeño, los hábitos de estudio o los datos biométricos. En el caso de adultos, la preocupación se intensifica debido a la falta de confianza en entornos digitales y a la exposición potencial de información profesional o laboral.
+
+    \item \textbf{Sesgo algorítmico:} 
+    Los algoritmos de IA pueden reproducir o incluso amplificar prejuicios sociales preexistentes si se entrenan con datos no representativos. En el contexto educativo, esto puede derivar en recomendaciones o evaluaciones injustas que perjudiquen a ciertos grupos de estudiantes. Para adultos provenientes de sectores históricamente marginados o con bajo acceso a la tecnología, el sesgo puede convertirse en un factor de exclusión adicional.
+
+    \item \textbf{Transparencia y responsabilidad:} 
+    Muchos sistemas de IA funcionan como “cajas negras”, donde ni los docentes ni los estudiantes entienden claramente cómo se toman las decisiones. Esto plantea dudas sobre la confiabilidad de los resultados, la trazabilidad de los procesos y la posibilidad de corregir errores. En la educación de adultos, donde la confianza en la herramienta es un factor decisivo para la adopción, la falta de transparencia puede generar resistencia y desconfianza.
+
+    \item \textbf{Impacto en el rol del educador:} 
+    Existe un debate en torno a si la IA sustituirá o complementará al docente. Aunque la mayoría de los estudios coinciden en que la tecnología debe entenderse como apoyo y no reemplazo, la automatización excesiva de tareas educativas puede diluir el rol humano en el proceso formativo. En el caso de adultos, la figura del educador como mentor y facilitador resulta crucial para superar barreras emocionales, sociales y motivacionales.
+\end{itemize}
+
+
+
+La integración de la IA en la educación no puede abordarse únicamente desde la perspectiva tecnológica, sino también desde una visión ética y humanista. La clave está en establecer marcos regulatorios, metodológicos y pedagógicos que garanticen un uso responsable de la tecnología, evitando que los riesgos superen a los beneficios.
+\FloatBarrier
+\begin{table}[!ht]
+  \centering
+  \caption{Resumen de aplicaciones, beneficios y desafíos de la Inteligencia Artificial en la educación de adultos}
+  \label{tab:ia-integral}
+  \begin{tblr}{
+    colspec = {@{} l l X X @{}}, % 4 columnas: Categoría, Elemento, Descripción, Impacto
+    row{1} = {font=\bfseries},   % encabezado en negrita
+    rowsep = 2pt
+  }
+    \toprule
+    Categoría & Elemento & Descripción & Impacto en adultos \\
+    \midrule
+    Aplicación & Sistemas de tutoría inteligente & Emula tutor humano, proporciona preguntas adaptativas y retroalimentación inmediata. & Reduce la frustración inicial, facilita aprendizaje autónomo. \\
+    Aplicación & Plataformas de aprendizaje adaptativo & Ajustan contenidos y dificultad según desempeño del estudiante. & Optimiza tiempo de estudio y mejora retención de conocimientos. \\
+    Aplicación & Asistentes virtuales educativos & Chatbots y agentes conversacionales que responden preguntas en lenguaje natural. & Facilita aprendizaje ubicuo y disminuye barreras digitales. \\
+    Aplicación & Analítica de aprendizaje y predicción & Minería de datos educativos para detectar patrones y riesgos. & Prevención de abandono, intervenciones personalizadas. \\
+    Aplicación & Entornos inmersivos y simulaciones (VR/AR) & Permite practicar en escenarios complejos simulados con retroalimentación IA. & Experiencias prácticas significativas, aprendizaje contextualizado. \\
+    Beneficio & Personalización del aprendizaje & Ajuste de contenidos, ritmos y metodologías a cada estudiante. & Flexibilidad en horarios, trayectorias adaptadas a vida laboral/familiar. \\
+    Beneficio & Eficiencia administrativa & Automatización de calificaciones, gestión y retroalimentación. & Menor carga administrativa, optimización del tiempo disponible. \\
+    Beneficio & Accesibilidad & Uso de asistentes virtuales, traducción automática y tecnologías inclusivas. & Eliminación de barreras geográficas, físicas y digitales. \\
+    Beneficio & Análisis predictivo del rendimiento & Identificación de riesgos y patrones de aprendizaje mediante IA. & Intervenciones oportunas, prevención de abandono. \\
+    Desafío ético & Privacidad y seguridad de datos & Riesgo de exposición de información personal y académica. & Falta de confianza en entornos digitales, preocupación por datos profesionales. \\
+    Desafío ético & Sesgo algorítmico & Posible reproducción de prejuicios en evaluaciones y recomendaciones. & Exclusión adicional de grupos vulnerables o con bajo acceso a tecnología. \\
+    Desafío ético & Transparencia y responsabilidad & Sistemas tipo “caja negra” que dificultan comprensión de decisiones. & Resistencia y desconfianza en la adopción de herramientas. \\
+    Desafío ético & Impacto en educadores & Automatización parcial de funciones docentes tradicionales. & Necesidad de mentoría, acompañamiento y rol humano activo. \\
+    \bottomrule
+  \end{tblr}
+
+  \vspace{2pt}
+  {\footnotesize\textit{Nota:} VR = Realidad Virtual; AR = Realidad Aumentada; ITS = Sistemas de Tutoría Inteligente.\par}
+\end{table}
+\FloatBarrier
+
+
+
+\subsection{Metodologías Ágiles en la Educación}
+
+\subsubsection{Definición y Principios}
+
+Las metodologías ágiles, originadas en el desarrollo de software, se han adaptado al ámbito educativo para promover entornos de aprendizaje más flexibles, colaborativos y centrados en el estudiante. Su implementación se basa en valores y principios que buscan maximizar la adaptabilidad, la eficiencia y la satisfacción de los participantes, siendo especialmente útiles en contextos donde los estudiantes tienen necesidades diversas, como ocurre con la educación de adultos.
+
+Entre los principios fundamentales se destacan:
+
+\begin{itemize}
+    \item \textbf{Iteración y mejora continua:} Los procesos de enseñanza-aprendizaje se dividen en ciclos cortos (sprints), donde se planifican actividades, se ejecutan, se evalúan y se ajustan según los resultados obtenidos. Esto permite una retroalimentación constante, promoviendo la mejora progresiva de los estudiantes y del propio diseño del curso.
+    
+    \item \textbf{Colaboración activa:} La interacción constante entre estudiantes, docentes y, en algunos casos, expertos externos, favorece la construcción colectiva del conocimiento. En la educación de adultos, la colaboración se vuelve esencial, ya que muchos estudiantes aportan experiencias previas que enriquecen el aprendizaje grupal.
+    
+    \item \textbf{Adaptabilidad:} Los contenidos, las herramientas y las metodologías se ajustan en función de los avances individuales y grupales, así como de la retroalimentación recibida. Esto es crucial en la educación de adultos, donde los estudiantes pueden tener distintos niveles de conocimiento previo, disponibilidad de tiempo y motivaciones personales.
+    
+    \item \textbf{Enfoque en resultados:} Se prioriza la obtención de resultados concretos y aplicables, vinculando el aprendizaje a proyectos reales o problemas prácticos. Este enfoque mejora la motivación y la relevancia de los contenidos, aspectos clave para mantener el compromiso de los adultos en programas de formación continua.
+    
+    \item \textbf{Transparencia y comunicación efectiva:} Todos los participantes conocen claramente los objetivos, roles y expectativas, lo que reduce la incertidumbre y facilita la planificación de actividades. La comunicación abierta es esencial para la resolución de conflictos y la toma de decisiones colaborativa.
+    
+    \item \textbf{Responsabilidad compartida:} Tanto docentes como estudiantes asumen responsabilidad sobre el proceso educativo. Los adultos, en particular, se benefician de este principio, ya que fomenta la autonomía y la autorregulación en el aprendizaje.
+\end{itemize}
+
+Estos principios permiten diseñar experiencias educativas más dinámicas, centradas en el aprendizaje significativo y adaptadas a las necesidades de los estudiantes adultos. La agilidad en la educación no solo optimiza los procesos pedagógicos, sino que también prepara a los participantes para enfrentar situaciones reales de manera flexible y efectiva, desarrollando competencias transferibles al ámbito laboral y personal.
+
+
+\subsubsection{Aplicación en Entornos Educativos}
+
+La implementación de metodologías ágiles en la educación ha mostrado beneficios significativos, especialmente en contextos de educación superior y formación profesional:
+
+\begin{itemize}
+    \item \textbf{Uso de Scrum en proyectos educativos:} Equipos de estudiantes gestionan proyectos reales utilizando el marco Scrum, promoviendo la autogestión y la responsabilidad compartida.
+    \item \textbf{Kanban para gestión de tareas:} La visualización del flujo de trabajo mediante tableros Kanban ayuda a los estudiantes a organizar y priorizar actividades, mejorando la eficiencia.
+    \item \textbf{Programación Extrema (XP) en cursos de informática:} XP enfatiza la calidad del código y la colaboración constante, preparando a los estudiantes para desafíos tecnológicos reales.
+\end{itemize}
+
+ \subsubsection{Beneficios y Retos}
+
+\textbf{Beneficios:}
+\begin{itemize}
+    \item \textbf{Mejora de la motivación y compromiso:} La participación activa en proyectos reales y la retroalimentación constante aumentan el interés y la dedicación de los estudiantes. En la educación de adultos, donde la motivación puede verse afectada por responsabilidades laborales o familiares, los ciclos iterativos y visibles de progreso generan una sensación de logro tangible.
+    
+    \item \textbf{Desarrollo de habilidades blandas:} La colaboración, la comunicación efectiva y la resolución de problemas en equipo fortalecen competencias transversales altamente valoradas en el entorno profesional, como liderazgo, negociación y trabajo en grupo.
+    
+    \item \textbf{Aprendizaje centrado en el estudiante:} La flexibilidad para ajustar los contenidos, las herramientas y los tiempos de trabajo permite atender las necesidades individuales, favoreciendo un aprendizaje más personalizado y efectivo. Esto es especialmente relevante en la educación de adultos, donde los ritmos de aprendizaje y los conocimientos previos son heterogéneos.
+    
+    \item \textbf{Fomento de la autonomía y responsabilidad:} Al asumir roles activos en la planificación, ejecución y revisión de tareas, los estudiantes desarrollan autonomía y responsabilidad sobre su aprendizaje. Para los adultos, esto potencia la capacidad de autogestión y la transferencia de habilidades a contextos laborales.
+    
+    \item \textbf{Retroalimentación continua y mejora del desempeño:} La evaluación constante y el ajuste de estrategias pedagógicas permiten detectar dificultades tempranas y optimizar la experiencia de aprendizaje, reduciendo la frustración y aumentando la eficiencia en la adquisición de conocimientos.
+\end{itemize}
+
+\textbf{Retos:}
+\begin{itemize}
+    \item \textbf{Resistencia al cambio:} La transición de métodos tradicionales a enfoques ágiles puede generar dudas o rechazo en docentes y estudiantes acostumbrados a estructuras rígidas. En adultos, esta resistencia puede estar vinculada a experiencias previas con métodos formales o percepciones de complejidad tecnológica.
+    
+    \item \textbf{Necesidad de formación continua:} Para implementar metodologías ágiles de manera efectiva, es necesario capacitar tanto a docentes como a estudiantes en conceptos, roles y herramientas. La educación de adultos requiere enfoques de formación que sean prácticos, breves y aplicables al contexto real.
+    
+    \item \textbf{Adaptación curricular y planificación:} Integrar prácticas ágiles implica rediseñar los planes de estudio y las actividades de evaluación. Esto demanda un esfuerzo coordinado para asegurar coherencia pedagógica, cumplimiento de objetivos de aprendizaje y alineación con competencias profesionales.
+    
+    \item \textbf{Equilibrio entre flexibilidad y estructura:} Mantener la adaptabilidad sin perder claridad en objetivos, plazos y expectativas puede ser un desafío, sobre todo en grupos heterogéneos de adultos con distintos niveles de compromiso y disponibilidad.
+    
+    \item \textbf{Limitaciones tecnológicas y recursos:} La implementación de herramientas digitales y plataformas ágiles requiere infraestructura adecuada, acceso a dispositivos y soporte técnico, factores que pueden ser limitantes en ciertos entornos educativos o para estudiantes adultos con menor familiaridad tecnológica.
+\end{itemize}
+
+\FloatBarrier
+\FloatBarrier
+\begin{table}[!ht]
+  \centering
+  \caption{Resumen de aplicaciones, beneficios y desafíos de las metodologías ágiles en la educación de adultos}
+  \label{tab:agiles-integral}
+  \begin{tblr}{
+    colspec = {@{} l l X X @{}}, % 4 columnas: Categoría, Elemento, Descripción, Impacto
+    row{1} = {font=\bfseries},   % encabezado en negrita
+    rowsep = 2pt
+  }
+    \toprule
+    Categoría & Elemento & Descripción & Impacto en adultos \\
+    \midrule
+    Aplicación & Uso de Scrum en cursos y proyectos & Implementación de ciclos iterativos, roles adaptados y planificación de sprints educativos. & Mayor motivación, colaboración y aprendizaje activo; vinculación con proyectos prácticos. \\
+    Aplicación & Ciclos iterativos y retroalimentación continua & Evaluaciones periódicas y ajustes constantes basados en desempeño y comentarios. & Detecta dificultades tempranas, mejora la participación y reduce frustración. \\
+    Aplicación & Roles adaptados a educación & Roles de Product Owner, Scrum Master y equipo de desarrollo aplicados a docentes y estudiantes. & Claridad de responsabilidades y autonomía en aprendizaje; fomenta autoorganización. \\
+    Beneficio & Mejora de motivación y compromiso & Participación activa, relevancia de proyectos y enfoque en resultados tangibles. & Incremento del interés, dedicación y satisfacción en adultos. \\
+    Beneficio & Desarrollo de habilidades blandas & Trabajo en equipo, comunicación, liderazgo y resolución de problemas. & Fortalecimiento de competencias profesionales y personales. \\
+    Beneficio & Aprendizaje activo y centrado en estudiante & Adaptabilidad de contenidos, actividades prácticas y toma de decisiones autónoma. & Educación personalizada, flexible y alineada con necesidades individuales. \\
+    Desafío & Resistencia al cambio & Adaptación desde métodos tradicionales hacia enfoques ágiles. & Posible desmotivación inicial; requiere acompañamiento y explicación de beneficios. \\
+    Desafío & Necesidad de formación continua & Capacitación docente y estudiantil en metodologías ágiles. & Garantiza implementación efectiva y sostenibilidad del enfoque. \\
+    Desafío & Adaptación curricular & Ajuste de planes de estudio y actividades para integrar prácticas ágiles. & Balance entre flexibilidad y estructura; compatibilidad con objetivos educativos. \\
+    \bottomrule
+  \end{tblr}
+
+  \vspace{2pt}
+  {\footnotesize\textit{Nota:} La tabla resume cómo las metodologías ágiles se aplican en educación de adultos, destacando beneficios y retos para docentes y estudiantes.\par}
+\end{table}
+\FloatBarrier
+
+
+
+
+\subsection{Educación de Adultos y Andragogía}
+
+\subsubsection{Principios de la Educación de Adultos}
+
+La educación de adultos, también conocida como andragogía, se centra en las características, necesidades y motivaciones específicas de los estudiantes adultos. Según Knowles (1984) y estudios recientes, los principios fundamentales incluyen:
+
+\begin{itemize}
+    \item \textbf{Motivación intrínseca y relevancia práctica:} Los adultos aprenden mejor cuando perciben que los contenidos tienen utilidad directa para su vida profesional o personal, fomentando la motivación interna y el compromiso.
+    \item \textbf{Experiencia previa como recurso educativo:} La trayectoria de vida y el conocimiento acumulado son herramientas que enriquecen el aprendizaje, permitiendo la construcción de nuevos conocimientos sobre experiencias previas.
+    \item \textbf{Autonomía y auto-dirección:} Los adultos tienden a asumir la responsabilidad de su aprendizaje, valorando la flexibilidad y la posibilidad de tomar decisiones sobre qué, cómo y cuándo aprender.
+    \item \textbf{Aprendizaje orientado a problemas:} Prefieren enfoques prácticos, centrados en la resolución de situaciones reales, que conecten directamente con su contexto laboral o personal.
+    \item \textbf{Retroalimentación y reflexión:} La evaluación constante y el feedback oportuno son esenciales para consolidar el aprendizaje y facilitar ajustes en la práctica educativa.
+\end{itemize}
+
+\subsubsection{Barreras y Motivaciones}
+
+Aunque los adultos poseen capacidades significativas para aprender, también enfrentan desafíos específicos que pueden limitar su participación o rendimiento:
+
+\begin{itemize}
+    \item \textbf{Presión social y estereotipos de edad:} La percepción social de que “ya es tarde para aprender” puede generar inseguridad, ansiedad o falta de confianza en sus habilidades.
+    \item \textbf{Falta de tiempo o recursos:} Compromisos laborales, familiares o económicos limitan la disponibilidad para dedicarse al estudio, afectando la constancia y el rendimiento.
+    \item \textbf{Necesidad de actualización tecnológica:} Muchos adultos se enfrentan a brechas digitales y desconocimiento de herramientas tecnológicas modernas, lo cual puede generar resistencia o frustración frente a contenidos basados en IA o plataformas virtuales.
+    \item \textbf{Factores motivacionales:} El aprendizaje se ve facilitado cuando los objetivos son claros, aplicables y alineados con metas personales o profesionales.
+\end{itemize}
+
+\subsubsection{Estrategias Pedagógicas Efectivas}
+
+Para superar las barreras y maximizar el aprendizaje de adultos, los docentes y diseñadores educativos pueden aplicar diversas estrategias comprobadas:
+
+\begin{itemize}
+    \item \textbf{Aprendizaje basado en proyectos (ABP):} Permite a los adultos aplicar conocimientos en situaciones reales, incrementando la relevancia práctica y la motivación.
+    \item \textbf{Tutoría guiada y feedback continuo:} Acompañamiento constante del docente o mentor, ofreciendo orientación, resolución de dudas y retroalimentación inmediata.
+    \item \textbf{Materiales visuales y adaptativos:} Uso de recursos multimedia, simulaciones, infografías y contenidos ajustables a distintos ritmos de aprendizaje.
+    \item \textbf{Aprendizaje colaborativo:} Promueve la interacción entre pares, fomentando el intercambio de experiencias y el aprendizaje social.
+    \item \textbf{Flexibilidad en modalidad y tiempo:} Cursos híbridos, auto-paced o microlearning permiten que los adultos adapten el estudio a sus horarios y responsabilidades.
+\end{itemize}
+
+\noindent
+Estas estrategias, combinadas con herramientas tecnológicas y metodologías ágiles, crean un entorno educativo más inclusivo, motivador y eficaz para adultos que desean adquirir competencias en áreas emergentes como la Inteligencia Artificial.
+
+\subsection{Integración de Inteligencia Artificial, Agilidad y Educación de Adultos}
+\FloatBarrier
+\begin{table}[!ht]
+  \centering
+  \caption{Integración de IA, Metodologías Ágiles y Educación de Adultos: Conceptos Clave, Beneficios, Desafíos y Recomendaciones}
+  \label{tab:ia-agilidad-andragogia}
+  \begin{tblr}{
+    colspec = {@{} l l X X @{}}, % Categoría, Elemento, Descripción, Impacto/Relevancia
+    row{1} = {font=\bfseries}, 
+    rowsep = 2pt
+  }
+    \toprule
+    Categoría & Elemento & Descripción & Impacto/Relevancia en adultos \\
+    \midrule
+    Concepto & Sistemas de tutoría inteligente & IA que emula tutor humano, ajustando contenidos y retroalimentación. & Facilita aprendizaje autónomo y personalizado. \\
+    Concepto & Plataformas de aprendizaje adaptativo & Ajustan contenido y dificultad según desempeño y necesidades del estudiante. & Optimiza el tiempo y mejora retención de conocimientos. \\
+    Concepto & Asistentes virtuales educativos & Chatbots y agentes conversacionales que interactúan en lenguaje natural. & Acompañamiento constante y disminución de barreras digitales. \\
+    Beneficio & Personalización del aprendizaje & Contenidos y actividades ajustadas a necesidades individuales mediante IA. & Flexibilidad, aprendizaje significativo y adaptación a la vida laboral/familiar. \\
+    Beneficio & Eficiencia administrativa & Automatización de gestión académica, calificaciones y retroalimentación. & Menor carga administrativa, más tiempo para aprendizaje práctico. \\
+    Beneficio & Accesibilidad & Inclusión de estudiantes con necesidades especiales o limitaciones geográficas. & Reducción de barreras y mayor participación. \\
+    Beneficio & Análisis predictivo del rendimiento & Identificación temprana de riesgos y patrones de aprendizaje mediante IA. & Intervenciones oportunas, reducción de abandono. \\
+    Beneficio & Motivación y compromiso & Ciclos ágiles y proyectos relevantes aumentan interés y participación. & Estudiantes adultos más implicados en su aprendizaje. \\
+    Desafío ético & Privacidad y seguridad de datos & Protección de información personal y académica en entornos digitales. & Genera confianza o resistencia según implementación. \\
+    Desafío ético & Sesgo algorítmico & Posible reproducción de prejuicios en evaluaciones y recomendaciones. & Riesgo de exclusión o injusticia; requiere supervisión. \\
+    Desafío ético & Transparencia y responsabilidad & Necesidad de entender cómo la IA toma decisiones (caja negra). & Fomenta confianza y comprensión del aprendizaje asistido por IA. \\
+    Desafío ético & Impacto en el rol del educador & La automatización parcial puede modificar funciones docentes tradicionales. & Necesidad de mentoría y acompañamiento humano activo. \\
+    Recomendación & Directrices éticas claras & Normas y protocolos para uso responsable de la IA en educación. & Orienta diseño, implementación y evaluación de programas educativos. \\
+    Recomendación & Capacitación continua & Formación docente y administrativa en metodologías ágiles e Inteligencia Artificial. & Mejora competencias y asegura correcta adopción tecnológica. \\
+    Recomendación & Evaluación y supervisión & Monitoreo del impacto de la IA y ajustes periódicos. & Permite identificar mejoras y prevenir efectos negativos. \\
+    Recomendación & Participación de la comunidad educativa & Inclusión de estudiantes, docentes y administradores en decisiones. & Asegura aceptación, transparencia y alineación con necesidades reales. \\
+    \bottomrule
+  \end{tblr}
+
+  \vspace{2pt}
+  {\footnotesize\textit{Nota:} IA = Inteligencia Artificial; VR = Realidad Virtual; AR = Realidad Aumentada; ITS = Sistemas de Tutoría Inteligente.\par}
+\end{table}
+\FloatBarrier
+
+
+\section{Resultados}
+
+La presente sección está organizada para presentar los hallazgos derivados de la encuesta aplicada a adultos, en relación con la enseñanza de inteligencia artificial mediante metodologías ágiles (Scrum) y estrategias pedagógicas innovadoras.
+
+\subsection{Perfil de los participantes}
+Aquí se presentará información descriptiva sobre la población encuestada, incluyendo:
+\begin{itemize}
+    \item Edad promedio y rango etario
+    \item Nivel educativo
+    \item Experiencia previa en tecnologías digitales o inteligencia artificial
+    \item Ocupación y contexto profesional
+\end{itemize}
+
+\subsection{Motivación y disposición al aprendizaje}
+Se mostrarán los resultados cuantitativos sobre:
+\begin{itemize}
+    \item Nivel de motivación para aprender inteligencia artificial
+    \item Confianza en sus capacidades para adquirir nuevas competencias
+    \item Percepción de barreras cognitivas y sociales
+\end{itemize}
+
+\subsection{Aceptación de metodologías ágiles (Scrum)}
+Se presentarán los datos sobre:
+\begin{itemize}
+    \item Conocimiento previo de Scrum y agilidad
+    \item Disposición a participar en actividades estructuradas en sprints
+    \item Valor percibido del trabajo colaborativo y retroalimentación continua
+\end{itemize}
+
+\subsection{Uso y aceptación de herramientas de IA en educación}
+Aquí se incluirán resultados sobre:
+\begin{itemize}
+    \item Experiencia previa con herramientas como ChatGPT
+    \item Predisposición a utilizar IA para aprendizaje personalizado
+    \item Percepción de utilidad de la IA en proyectos educativos
+\end{itemize}
+
+\subsection{Análisis cualitativo de percepciones y barreras}
+Se estructurará el análisis de respuestas abiertas para identificar:
+\begin{itemize}
+    \item Barreras emocionales, sociales y motivacionales
+    \item Estrategias sugeridas por los participantes para mejorar el aprendizaje
+    \item Comentarios sobre cómo integrar Scrum y herramientas de IA en la educación
+\end{itemize}
+
+\subsection{Síntesis de hallazgos}
+En esta subsección se integrarán los resultados cuantitativos y cualitativos mediante triangulación, destacando:
+\begin{itemize}
+    \item Tendencias generales en la población
+    \item Correlaciones entre motivación, uso de IA y disposición a metodologías ágiles
+    \item Patrones emergentes sobre barreras y facilitadores del aprendizaje
+\end{itemize}
+
+\section{Discusion}
+\section{Conclusion}
+\section{Estudios Futuros}
+
+\end{document}
+{}
